@@ -1,0 +1,22 @@
+# Services locaux pour le développement (pas pour la production).
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: toto
+      POSTGRES_PASSWORD: toto_dev_only
+      POSTGRES_DB: toto
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+  redis:
+    image: redis:8
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
